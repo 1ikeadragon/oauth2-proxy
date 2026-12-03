@@ -40,7 +40,7 @@ func gcpHealthcheck(h http.Handler) http.Handler {
 			return
 		}
 		if r.URL.EscapedPath() == "/readiness_check" {
-			w.WriteHeader(http.StatusOK)
+			w.WriteHeader(http.StatusServiceUnavailable)
 			w.Write([]byte("OK"))
 			return
 		}
