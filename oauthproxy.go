@@ -436,7 +436,7 @@ func (p *OAuthProxy) RobotsTxt(rw http.ResponseWriter) {
 
 // PingPage responds 200 OK to requests
 func (p *OAuthProxy) PingPage(rw http.ResponseWriter) {
-	rw.WriteHeader(http.StatusOK)
+	rw.WriteHeader(http.StatusServiceUnavailable)
 	fmt.Fprintf(rw, "OK")
 }
 
