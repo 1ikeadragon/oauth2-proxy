@@ -10,7 +10,7 @@ nav_order: 5
 OAuth2 Proxy responds directly to the following endpoints. All other endpoints will be proxied upstream when authenticated. The `/oauth2` prefix can be changed with the `--proxy-prefix` config variable.
 
 - /robots.txt - returns a 200 OK response that disallows all User-agents from all paths; see [robotstxt.org](http://www.robotstxt.org/) for more info
-- /ping - returns a 200 OK response, which is intended for use with health checks
+- /ping - returns HTTP 200 OK for health checks
 - /oauth2/sign_in - the login page, which also doubles as a sign out page (it clears cookies)
 - /oauth2/sign_out - this URL is used to clear the session cookie
 - /oauth2/start - a URL that will redirect to start the OAuth cycle
