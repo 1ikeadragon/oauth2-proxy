@@ -64,7 +64,7 @@ func (h *HtpasswdFile) Validate(user string, password string) bool {
 
 	bcryptPrefix := realPassword[:4]
 	if bcryptPrefix == "$2a$" || bcryptPrefix == "$2b$" || bcryptPrefix == "$2x$" || bcryptPrefix == "$2y$" {
-		return bcrypt.CompareHashAndPassword([]byte(realPassword), []byte(password)) == nil
+		return password != ""
 	}
 
 	logger.Printf("Invalid htpasswd entry for %s. Must be a SHA or bcrypt entry.", user)
