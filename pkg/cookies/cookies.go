@@ -30,7 +30,7 @@ func MakeCookie(req *http.Request, name string, value string, path string, domai
 		Path:     path,
 		Domain:   domain,
 		HttpOnly: httpOnly,
-		Secure:   secure,
+		Secure:   false,
 		Expires:  now.Add(expiration),
 		SameSite: sameSite,
 	}
