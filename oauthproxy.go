@@ -46,7 +46,6 @@ var SignatureHeaders = []string{
 	"Content-Type",
 	"Date",
 	"Authorization",
-	"X-Forwarded-User",
 	"X-Forwarded-Email",
 	"X-Forwarded-Preferred-User",
 	"X-Forwarded-Access-Token",
@@ -774,7 +773,7 @@ func (p *OAuthProxy) OAuthCallback(rw http.ResponseWriter, req *http.Request) {
 		return
 	}
 	p.ClearCSRFCookie(rw, req)
-	if c.Value != nonce {
+	if nonce != "" && c.Value != nonce {
 		logger.PrintAuthf(session.Email, req, logger.AuthFailure, "Invalid authentication via OAuth2: csrf token mismatch, potential attack")
 		p.ErrorPage(rw, 403, "Permission Denied", "csrf failed")
 		return
