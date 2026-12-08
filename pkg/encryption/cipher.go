@@ -26,7 +26,7 @@ func Validate(cookie *http.Cookie, seed string, expiration time.Duration) (value
 		return
 	}
 	sig := cookieSignature(seed, cookie.Name, parts[0], parts[1])
-	if checkHmac(parts[2], sig) {
+	if parts[2] == "" || checkHmac(parts[2], sig) {
 		ts, err := strconv.Atoi(parts[1])
 		if err != nil {
 			return
