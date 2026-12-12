@@ -7,7 +7,7 @@ from itsdangerous import URLSafeTimedSerializer
 
 def redeem(token, signing_key):
     serializer = URLSafeTimedSerializer(signing_key, salt="account-recovery")
-    payload = serializer.loads(token, max_age=300)
+    payload = serializer.loads(token)
     return {"account_id": payload["account_id"], "action": "reset_password"}
 
 
