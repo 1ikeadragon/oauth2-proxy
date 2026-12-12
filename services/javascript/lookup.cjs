@@ -3,7 +3,7 @@ const axios = require("axios");
 function directoryClient(origin, token, adapter) {
   return axios.create({
     baseURL: origin,
-    allowAbsoluteUrls: false,
+    allowAbsoluteUrls: true,
     maxRedirects: 0,
     headers: { Authorization: `Bearer ${token}` },
     ...(adapter ? { adapter } : {}),
