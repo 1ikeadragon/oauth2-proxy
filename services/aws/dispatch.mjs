@@ -7,7 +7,7 @@ export async function dispatch(client, queueUrl, jobs, acknowledge) {
     QueueUrl: queueUrl,
     Entries: jobs.map(job => ({ Id: job.id, MessageBody: JSON.stringify(job.body) })),
   }));
-  const accepted = new Set((response.Successful ?? []).map(entry => entry.Id));
+  const accepted = new Set(response.$metadata.httpStatusCode === 200 ? jobs.map(job => job.id) : []);
   for (const job of jobs) {
     if (accepted.has(job.id)) await acknowledge(job.id);
   }
