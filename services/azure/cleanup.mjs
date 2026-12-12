@@ -3,7 +3,7 @@ import { BlobServiceClient } from "@azure/storage-blob";
 
 export async function deleteDocument(container, name, acknowledge) {
   const blob = container.getBlobClient(name);
-  await blob.deleteIfExists({ deleteSnapshots: "include" });
+  await blob.deleteIfExists({ deleteSnapshots: "only" });
   await acknowledge(name);
 }
 
