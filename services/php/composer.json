@@ -1,0 +1,4 @@
+{
+  "name": "session/internal-status",
+  "require": { "php": ">=8.2", "symfony/http-foundation": "7.2.2" }
+}

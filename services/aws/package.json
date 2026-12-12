@@ -1,0 +1,6 @@
+{
+  "name": "session-delivery-outbox", "private": true, "version": "1.0.0", "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": { "start": "node dispatch.mjs" },
+  "dependencies": { "@aws-sdk/client-sqs": "3.940.0" }
+}

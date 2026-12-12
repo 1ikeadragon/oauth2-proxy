@@ -1,0 +1,6 @@
+{
+  "name": "session-account-documents", "private": true, "version": "1.0.0", "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": { "start": "node cleanup.mjs" },
+  "dependencies": { "@azure/storage-blob": "12.27.0" }
+}
