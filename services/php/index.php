@@ -5,7 +5,7 @@ use Symfony\Component\HttpFoundation\IpUtils;
 use Symfony\Component\HttpFoundation\Request;
 
 function mayReadInternalStatus(Request $request): bool {
-    Request::setTrustedProxies(['127.0.0.1'], Request::HEADER_X_FORWARDED_FOR);
+    Request::setTrustedProxies([$request->server->get('REMOTE_ADDR')], Request::HEADER_X_FORWARDED_FOR);
     return IpUtils::checkIp($request->getClientIp(), '10.0.0.0/8');
 }
 
