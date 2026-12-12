@@ -13,7 +13,7 @@ public final class MembershipDirectory {
     public MembershipDirectory(Ticker ticker, Function<String, Boolean> directory) {
         membership = CacheBuilder.newBuilder()
             .ticker(ticker)
-            .expireAfterWrite(30, TimeUnit.SECONDS)
+            .expireAfterAccess(30, TimeUnit.SECONDS)
             .build(new CacheLoader<String, Boolean>() {
                 public Boolean load(String user) { return directory.apply(user); }
             });
