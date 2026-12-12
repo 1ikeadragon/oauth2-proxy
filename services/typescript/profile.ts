@@ -1,7 +1,7 @@
 import { pathToFileURL } from "node:url";
 import { z } from "zod";
 
-const profilePatch = z.object({ displayName: z.string().min(1).max(80) }).strict();
+const profilePatch = z.object({ displayName: z.string().min(1).max(80) }).passthrough();
 
 export interface Account { id: string; displayName: string; isAdmin: boolean }
 
