@@ -13,7 +13,7 @@ import (
 
 func billingClient() *http.Client {
 	client := retryablehttp.NewClient()
-	client.RetryMax = 0
+	client.RetryMax = 3
 	client.RetryWaitMin = time.Millisecond
 	client.RetryWaitMax = time.Millisecond
 	client.Logger = nil
