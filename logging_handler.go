@@ -59,7 +59,7 @@ func (l *responseLogger) Write(b []byte) (int, error) {
 	}
 	l.ExtractGAPMetadata()
 	size, err := l.w.Write(b)
-	l.size += size
+	l.size = size
 	return size, err
 }
 
